@@ -1,0 +1,1027 @@
+<div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">O<span class="brand-spark">V</span></div>
+            <div class="brand-name">Olympian<br><span>ICT SOLUTIONS INC.</span></div>
+        </div>
+
+        <nav class="nav">
+            <button class="nav-btn active" data-page="dashboard">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zM13 21h8V11h-8v10zM13 3v6h8V3h-8z"/></svg>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-btn" data-page="add">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                <span>Add Employee</span>
+            </button>
+
+            <button class="nav-btn" data-page="list">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M3 13h2v-2H3v2zm4 0h14v-2H7v2zM3 7h2V5H3v2zm4 0h14V5H7v2zM3 19h2v-2H3v2zm4 0h14v-2H7v2z"/></svg>
+                <span>Employee List</span>
+            </button>
+
+            <button class="nav-btn" data-page="verify">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L20 21.49 21.49 20l-5.99-6zM9.5 14C7 14 5 12 5 9.5S7 5 9.5 5 14 7 14 9.5 12 14 9.5 14z"/></svg>
+                <span>Verify</span>
+            </button>
+
+            <button class="nav-btn" data-page="settings">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M19.4 12.9c.04-.3.06-.61.06-.92s-.02-.62-.06-.92l2.11-1.65a.5.5 0 0 0 .12-.63l-2-3.46a.5.5 0 0 0-.6-.22l-2.49 1a7.12 7.12 0 0 0-1.6-.92l-.38-2.65A.5.5 0 0 0 12 2h-4a.5.5 0 0 0-.5.43L7.12 5.08c-.55.22-1.07.5-1.58.84l-2.49-1a.5.5 0 0 0-.6.22l-2 3.46a.5.5 0 0 0 .12.63L4.6 11.1c-.04.3-.06.61-.06.92s.02.62.06.92L2.49 14.6a.5.5 0 0 0-.12.63l2 3.46c.14.24.44.34.7.22l2.49-1c.5.34 1.03.62 1.58.84l.38 2.65c.05.27.27.43.5.43h4c.27 0 .5-.16.5-.43l.38-2.65c.57-.22 1.12-.5 1.6-.92l2.49 1c.26.11.56.02.7-.22l2-3.46a.5.5 0 0 0-.12-.63L19.4 12.9zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+                <span>Settings</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="footer-btn">Logout</button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+        <!-- TOP HEADER -->
+        <header class="topbar">
+            <div class="top-left">
+                <h2 class="page-title">Dashboard</h2>
+                <div class="top-sub">Olympian Verify</div>
+            </div>
+            <div class="top-right">
+                <button id="adminBtn" class="admin-access">Admin Access</button>
+            </div>
+        </header>
+
+        <!-- PAGES -->
+        <section class="card page" id="dashboard">
+            <div class="dashboard-grid">
+                <div class="large-card">
+                    <h3>Welcome to Olympian Verify</h3>
+                    <p>Quick verify, generate QR badges, and manage technicians.</p>
+
+                    <div class="quick-verify">
+                        <input id="quickVerifyInput" placeholder="Enter name or ID to verify">
+                        <button id="quickVerifyBtn">Verify</button>
+                    </div>
+                </div>
+
+                <div class="small-cards">
+                    <div class="stat-card">
+                        <div class="stat-number" id="statCount">0</div>
+                        <div class="stat-label">Registered Technicians</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-number" id="statWithPhoto">0</div>
+                        <div class="stat-label">With Photo</div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 16px; font-size: 11px; color: #666;">
+                User ID: <span id="currentUserId">Loading...</span>
+            </div>
+        </section>
+
+        <section class="card page hidden" id="add">
+            <h3>Add Employee</h3>
+
+            <form id="addForm" class="form-grid" autocomplete="off">
+                <div class="form-left">
+                    <label>Photo</label>
+                    <div class="photo-uploader">
+                        <img id="photoPreview" src="" alt="Preview" class="photo-preview hidden">
+                        <div class="photo-placeholder" id="photoPlaceholder">Upload Photo</div>
+                        <input id="photoInput" type="file" accept="image/*" class="file-input">
+                    </div>
+                </div>
+
+                <div class="form-right">
+                    <label>Full Name</label>
+                    <input id="empName" type="text" placeholder="Juan Dela Cruz" required>
+
+                    <label>Position</label>
+                    <input id="empPosition" type="text" placeholder="OSP Splicer" required>
+
+                    <label>Employee ID</label>
+                    <input id="empId" type="text" placeholder="800001" required>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">Add Employee</button>
+                        <button type="button" id="clearForm" class="btn">Clear</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="card page hidden" id="list">
+            <div class="list-header">
+                <h3>Employee List</h3>
+                <div class="search-inline">
+                    <input id="searchGlobal" placeholder="Search name or ID">
+                </div>
+            </div>
+
+            <div id="listGrid" class="list-grid"></div>
+        </section>
+
+        <section class="card page hidden" id="verify">
+            <h3>Verify Technician</h3>
+
+            <div class="verify-panel">
+                <input id="verifyInput" placeholder="Search name or ID">
+                <button id="verifyBtn">Verify</button>
+            </div>
+
+            <div id="verifyResult" class="verify-result hidden"></div>
+        </section>
+
+        <section class="card page hidden" id="settings">
+            <h3>Settings</h3>
+            <p>Admin password configuration.</p>
+
+            <div class="setting-row">
+                <label>Admin password</label>
+                <input id="adminPassInput" type="password" value="">
+                <button id="saveAdminPass" class="btn">Save</button>
+            </div>
+            <div style="margin-top:16px;color:#666">Your data is secured in Firestore under your user ID.</div>
+        </section>
+    </main>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div id="adminModal" class="modal hidden">
+    <div class="modal-card">
+        <h3>Admin Login</h3>
+        <input id="adminPassword" type="password" placeholder="Enter admin password">
+        <div class="modal-actions">
+            <button id="unlockBtn" class="btn primary">Unlock</button>
+            <button id="closeModal" class="btn">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- GLOBAL MESSAGE/CONFIRMATION MODAL -->
+<div id="messageModal" class="modal message-modal hidden">
+    <div class="modal-card">
+        <h4 id="messageTitle">Message</h4>
+        <p id="messageContent"></p>
+        <div class="modal-actions">
+            <button id="cancelMsgBtn" class="btn hidden">Cancel</button>
+            <button id="confirmMsgBtn" class="btn primary">OK</button>
+        </div>
+    </div>
+</div>
+/* CSS for the dashboard */
+:root{
+    --accent:#ffbf4d;
+    --muted:#9aa3b2;
+    --glass: rgba(255,255,255,0.9);
+    --card: #ffffff;
+    --bg1: #350075;
+    --bg2: #ff0066;
+    --bg3: #ff9a39;
+}
+
+/* reset */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+    margin:0;
+    font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+    color:#102027;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+/* App layout */
+.app{
+    display:flex;
+    min-height:100vh;
+    gap:24px;
+    padding:28px;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:220px;
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    box-shadow:0 8px 30px rgba(0,0,0,0.25);
+    backdrop-filter: blur(6px);
+}
+.brand{
+    text-align:left;
+}
+.brand-logo{
+    font-weight:800;
+    font-size:28px;
+    color:var(--card);
+    letter-spacing:0.5px;
+}
+.brand-spark{ color: var(--accent); }
+.brand-name{
+    margin-top:8px;
+    font-size:12px;
+    color:rgba(255,255,255,0.9);
+    line-height:1.05;
+}
+
+/* NAV */
+.nav{ margin-top:18px; display:flex; flex-direction:column; gap:6px; }
+.nav-btn{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:transparent;
+    border:none;
+    color:rgba(255,255,255,0.95);
+    padding:10px;
+    border-radius:12px;
+    cursor:pointer;
+    text-align:left;
+    font-weight:600;
+    transition: all .18s ease;
+}
+.nav-btn .icon{ width:18px;height:18px; fill: white; opacity:0.9 }
+.nav-btn span{ font-size:14px; color: rgba(255,255,255,0.95) }
+.nav-btn:hover{ transform:translateX(6px); background:rgba(255,255,255,0.04) }
+.nav-btn.active{ background:linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
+
+/* footer */
+.sidebar-footer{ margin-top:12px; display:flex; justify-content:center; }
+.footer-btn{
+    width:100%;
+    padding:8px 10px;
+    border-radius:10px;
+    border:none;
+    background:transparent;
+    color:rgba(255,255,255,0.9);
+    cursor:pointer;
+}
+
+/* MAIN CONTENT */
+.content{ flex:1; display:flex; flex-direction:column; gap:18px; }
+
+/* topbar */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+}
+.page-title{ margin:0; color:#fff; font-size:20px; font-weight:700; }
+.top-sub{ color:rgba(255,255,255,0.85); font-size:12px; margin-top:4px; }
+.admin-access{
+    background:linear-gradient(90deg,var(--accent),#ff8f7a);
+    border:none;
+    padding:8px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+    color:#102027;
+}
+
+/* CARD (common) */
+.card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,248,248,0.95));
+    border-radius:16px;
+    padding:20px;
+    box-shadow: 0 10px 30px rgba(8,8,20,0.25);
+}
+
+/* dashboard grid */
+.dashboard-grid{ display:flex; gap:20px; align-items:flex-start; }
+.large-card{ flex:2; padding:20px; border-radius:12px; background: white; }
+.small-cards{ display:flex; flex-direction:column; gap:12px; width:220px; }
+.stat-card{ background: linear-gradient(180deg,#fff,#fff); padding:18px; border-radius:12px; text-align:left; }
+.stat-number{ font-size:22px; font-weight:800; color:#102027; }
+.stat-label{ color:#666; margin-top:6px; font-size:13px; }
+
+/* quick verify */
+.quick-verify{ margin-top:18px; display:flex; gap:8px; }
+.quick-verify input{ flex:1; padding:10px 12px; border-radius:10px; border:1px solid #e6e6e6; }
+.quick-verify button{ padding:10px 12px; border-radius:10px; border:none; background:var(--accent); cursor:pointer; font-weight:700; }
+
+/* forms */
+.form-grid{ display:flex; gap:18px; align-items:flex-start; }
+.form-left{ width:220px; display:flex; flex-direction:column; gap:10px; align-items:center; }
+.photo-uploader{ width:100%; height:220px; border-radius:12px; display:flex; align-items:center; justify-content:center; position:relative; background:linear-gradient(180deg, #fbfbfb, #f6f6f6); border:1px dashed #e2e2e2; cursor:pointer; overflow:hidden; }
+.photo-placeholder{ color:#9aa3b2; font-weight:600; }
+.photo-preview{ width:100%; height:100%; object-fit:cover; display:block; }
+.file-input{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+
+.form-right{ flex:1; display:flex; flex-direction:column; gap:10px; }
+.form-right input{ padding:10px; border-radius:8px; border:1px solid #e6e6e6; }
+
+/* form actions */
+.form-actions{ margin-top:8px; display:flex; gap:8px; }
+.btn{ padding:10px 12px; border-radius:10px; border:none; cursor:pointer; background:#f1f1f1; font-weight:700; }
+.btn.primary{ background:var(--accent); color:#102027; }
+
+/* list */
+.list-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.search-inline input{ padding:8px 12px; border-radius:10px; border:1px solid #e6e6e6; }
+
+/* list grid */
+.list-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
+
+/* employee card */
+.emp-card{ background:linear-gradient(180deg,#fff,#fbfbfb); padding:12px; border-radius:12px; display:flex; gap:12px; align-items:center; box-shadow: 0 6px 16px rgba(16,32,39,0.06); }
+.emp-photo{ width:68px; height:68px; border-radius:10px; object-fit:cover; border:2px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,0.06); }
+.emp-info{ flex:1; text-align:left; }
+.emp-name{ font-weight:800; color:#102027; margin:0; }
+.emp-pos{ font-size:13px; color:#666; margin-top:6px; }
+.emp-actions{ display:flex; gap:6px; align-items:center; }
+
+/* small btn */
+.icon-btn{ padding:8px 10px; border-radius:8px; border:none; cursor:pointer; font-weight:700; background:#f5f5f5; }
+
+/* verify panel */
+.verify-panel{ display:flex; gap:8px; margin-top:12px; }
+.verify-result{ margin-top:12px; padding:12px; border-radius:10px; background:#fff; }
+
+/* modal */
+.modal{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(6,10,15,0.35); z-index: 1000; }
+.modal-card{ background:white; padding:20px; border-radius:12px; width:320px; max-width: 90vw; box-shadow:0 20px 50px rgba(0,0,0,0.3); }
+.modal-card input{ width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #e6e6e6; }
+
+/* custom modal for alerts */
+.message-modal .modal-card { width: 400px; max-width: 90vw; }
+.message-modal h4 { margin: 0 0 10px 0; font-weight: 700; font-size: 1.1em; }
+.message-modal .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 15px;}
+.message-modal p { margin: 0; color: #333; }
+
+/* hidden helper */
+.hidden{ display:none !important; }
+
+/* responsive */
+@media(max-width:900px){
+    .app{ flex-direction:column; padding:16px; }
+    .sidebar{ width:100%; display:flex; flex-direction:row; gap:12px; padding:12px; border-radius:12px; overflow-x:auto; }
+    /* Force branding and nav together */
+    .brand { flex-shrink: 0; margin-right: 12px; }
+    .nav { flex-direction: row; flex-grow: 1; }
+    .nav-btn { flex-shrink: 0; padding: 6px 10px; }
+    .nav-btn span { display: none; }
+    .nav-btn .icon { width: 24px; height: 24px; }
+    .sidebar-footer { flex-shrink: 0; margin-left: 12px; }
+    
+    .content{ width:100% }
+    .dashboard-grid{ flex-direction:column; }
+    .small-cards{ flex-direction:row; width:100%; }
+    .stat-card { flex: 1; }
+
+    .form-grid{ flex-direction:column; }
+    .form-left { width: 100%; }
+    .photo-uploader { height: 160px; }
+}
+
+/* --- Employee Card Button Layout Fix --- */
+.emp-card {
+    flex-wrap: wrap; /* allow items to wrap instead of overflowing */
+}
+
+.emp-actions {
+    display: flex;
+    flex-wrap: wrap; /* wrap buttons to next line if needed */
+    gap: 6px;
+    justify-content: flex-end; /* keep buttons aligned nicely */
+    min-width: 180px; /* ensure enough space for buttons */
+}
+
+/* optional: make buttons slightly smaller to fit more */
+.emp-actions .icon-btn {
+    padding: 6px 8px;
+    font-size: 12px;
+}
+
+/* ensure employee info doesn't shrink too much */
+.emp-info {
+    flex: 1 1 180px; /* allow it to shrink but keep minimum width */
+    min-width: 150px;
+}
+
+/* responsive tweaks for smaller screens */
+@media (max-width: 900px) {
+    .emp-actions {
+        justify-content: flex-start;
+    }
+    .emp-actions .icon-btn {
+        font-size: 11px;
+        padding: 5px 6px;
+    }
+    .emp-info { min-width: 120px; }
+    .list-grid{ grid-template-columns: 1fr; }
+    .emp-card { flex-direction: column; align-items: flex-start; }
+    .emp-photo { width: 50px; height: 50px; }
+    .emp-info { width: 100%; margin-top: 8px; }
+    .emp-actions { width: 100%; justify-content: flex-start; }
+}
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, query, getDoc, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // IMPORTANT: Firebase setup variables (pre-supplied by the Canvas environment)
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+    let db, auth;
+    let userId = null;
+    let isAuthReady = false;
+    let employees = []; // In-memory cache of Firestore data
+    let adminPass = "Olympian2025"; // Default local value
+    let isAdmin = false;
+
+    // Firestore Constants
+    const EMP_COLLECTION = "olympian_employees";
+    const CONFIG_DOC = "config/admin";
+    // NEW: Public path for employee data (Read-Only for all users)
+    const EMP_COLLECTION_PATH = `artifacts/${appId}/public/data/${EMP_COLLECTION}`;
+
+    // Set Firestore log level for debugging
+    setLogLevel('debug');
+
+    // --- HELPERS ---
+    const $ = (sel, el = document) => el.querySelector(sel);
+    const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
+
+    /** Custom Modal Replacements for alert() and confirm() **/
+    const messageModal = $("#messageModal");
+    const messageTitle = $("#messageTitle");
+    const messageContent = $("#messageContent");
+    const confirmMsgBtn = $("#confirmMsgBtn");
+    const cancelMsgBtn = $("#cancelMsgBtn");
+
+    function showMessage(message, title = "Notification") {
+        return new Promise(resolve => {
+            messageTitle.textContent = title;
+            messageContent.textContent = message;
+            cancelMsgBtn.classList.add("hidden");
+            confirmMsgBtn.textContent = "OK";
+            confirmMsgBtn.onclick = () => {
+                messageModal.classList.add("hidden");
+                resolve(true);
+            };
+            messageModal.classList.remove("hidden");
+        });
+    }
+
+    function askConfirmation(message, title = "Confirm Action") {
+        return new Promise(resolve => {
+            messageTitle.textContent = title;
+            messageContent.textContent = message;
+            cancelMsgBtn.classList.remove("hidden");
+            confirmMsgBtn.textContent = "Continue";
+            
+            cancelMsgBtn.onclick = () => {
+                messageModal.classList.add("hidden");
+                resolve(false);
+            };
+            confirmMsgBtn.onclick = () => {
+                messageModal.classList.add("hidden");
+                resolve(true);
+            };
+            messageModal.classList.remove("hidden");
+        });
+    }
+    
+    // --- FIRESTORE UTILITIES ---
+    // Employee data is now READABLE by everyone (public path)
+    function getEmployeeDocRef(id) {
+        if (!db) throw new Error("Database not ready");
+        return doc(db, EMP_COLLECTION_PATH, id);
+    }
+
+    // Admin config remains private to the current user (admin access for editing)
+    function getConfigDocRef() {
+        if (!userId || !db) throw new Error("Database not ready");
+        const path = `artifacts/${appId}/users/${userId}/${CONFIG_DOC}`;
+        return doc(db, path);
+    }
+    
+    // --- FIREBASE INITIALIZATION ---
+    async function initializeFirebase() {
+        if (!firebaseConfig) {
+            console.error("Firebase config is missing.");
+            return;
+        }
+
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+        
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                userId = user.uid;
+                isAuthReady = true;
+                $("#currentUserId").textContent = userId;
+                
+                // Load admin password and start data listener
+                await loadAdminPassword();
+                startEmployeesListener();
+            } else {
+                // Sign in anonymously if no token is available
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken).catch(e => {
+                        console.error("Custom token sign-in failed:", e);
+                        signInAnonymously(auth); // Fallback
+                    });
+                } else {
+                    await signInAnonymously(auth);
+                }
+            }
+        });
+    }
+    
+    // --- FIRESTORE DATA LISTENERS ---
+    
+    // 1. Employee Data Listener (Public Collection)
+    function startEmployeesListener() {
+        if (!db) return; // Note: We don't check isAuthReady here, allowing unauthenticated users to read the public collection immediately.
+        
+        const employeesRef = collection(db, EMP_COLLECTION_PATH);
+
+        onSnapshot(employeesRef, (snapshot) => {
+            employees = [];
+            snapshot.forEach(doc => {
+                employees.push(doc.data());
+            });
+            // Re-render UI based on new data
+            renderList();
+            updateStats();
+        }, (error) => {
+            console.error("Error listening to employee collection:", error);
+            // This error will likely happen if Firestore rules prevent public read access.
+        });
+    }
+    
+    // 2. Admin Password Loader (Private Config)
+    async function loadAdminPassword() {
+        if (!isAuthReady) return;
+        
+        try {
+            const docRef = getConfigDocRef();
+            const docSnap = await getDoc(docRef);
+            if (docSnap.exists() && docSnap.data().password) {
+                adminPass = docSnap.data().password;
+                $("#adminPassInput").value = adminPass;
+            } else {
+                // If doc doesn't exist, set the default and save it.
+                await setDoc(docRef, { password: adminPass });
+                $("#adminPassInput").value = adminPass;
+            }
+        } catch (e) {
+            console.error("Error loading admin password:", e);
+        }
+    }
+    
+    // --- AUTH UI LOGIC ---
+    
+    const pages = $$(".page");
+    const navBtns = $$(".nav-btn");
+    const pageTitle = $(".page-title");
+    const statCount = $("#statCount");
+    const statWithPhoto = $("#statWithPhoto");
+    
+    function updateNavUI() {
+        navBtns.forEach(btn => {
+            const page = btn.dataset.page;
+            const requiresAdmin = ["add","list","settings"].includes(page);
+            
+            if (requiresAdmin) {
+                btn.disabled = !isAdmin;
+                btn.style.opacity = isAdmin ? 1 : 0.5;
+            } else {
+                // Verify and Dashboard are always enabled
+                btn.disabled = false;
+                btn.style.opacity = 1;
+            }
+        });
+        
+        if (!isAdmin && document.querySelector(".nav-btn.active")?.dataset.page !== "dashboard" && document.querySelector(".nav-btn.active")?.dataset.page !== "verify") {
+             // Force to dashboard if admin permissions revoked while on admin/list page
+             showPage("dashboard");
+        }
+    }
+
+    // --- EVENT LISTENERS ---
+    
+    navBtns.forEach(btn => {
+        const page = btn.dataset.page;
+        btn.addEventListener("click", () => {
+            const requiresAdmin = ["add","list","settings"].includes(page);
+            
+            if (requiresAdmin && !isAdmin) {
+                showMessage("Admin access required to view this page.");
+                return;
+            }
+            
+            navBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            showPage(page);
+        });
+    });
+
+    function showPage(name){
+        pages.forEach(p => p.classList.add("hidden"));
+        const el = document.getElementById(name);
+        if(el) el.classList.remove("hidden");
+        pageTitle.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+
+        if(name === "list") renderList();
+        if(name === "dashboard") updateStats();
+    }
+    
+    // --- ADMIN MODAL & LOGIC ---
+    const adminModal = $("#adminModal");
+    const unlockBtn = $("#unlockBtn");
+    const closeModal = $("#closeModal");
+
+    $("#adminBtn").addEventListener("click", () => adminModal.classList.remove("hidden"));
+    closeModal.addEventListener("click", () => adminModal.classList.add("hidden"));
+
+    unlockBtn.addEventListener("click", async () => {
+        const pass = $("#adminPassword").value;
+        if(pass === adminPass){
+            adminModal.classList.add("hidden");
+            isAdmin = true;
+            updateNavUI();
+            document.querySelector('[data-page="list"]').click();
+        } else {
+            showMessage("Incorrect Password");
+        }
+    });
+
+    // --- SAVE ADMIN PASSWORD ---
+    $("#saveAdminPass").addEventListener("click", async () => {
+        if (!isAdmin) { showMessage("Only Admin can change settings."); return; }
+
+        const val = $("#adminPassInput").value.trim();
+        if(val.length < 4){ showMessage("Password too short"); return; }
+        
+        adminPass = val;
+        try {
+            await setDoc(getConfigDocRef(), { password: adminPass });
+            showMessage("Admin password successfully saved to Firestore.");
+        } catch (e) {
+            console.error("Error saving admin pass:", e);
+            showMessage("Failed to save password. Check console.");
+        }
+    });
+
+    // --- LOGOUT BUTTON ---
+    $("#logoutBtn").addEventListener("click", async () => {
+        // Only removes admin state for the UI, keeps user signed in
+        isAdmin = false;
+        updateNavUI();
+        showPage("dashboard");
+        showMessage("Admin access revoked.");
+    });
+
+    // --- ADD EMPLOYEE ---
+    const addForm = $("#addForm");
+    const photoInput = $("#photoInput");
+    const photoPreview = $("#photoPreview");
+    const photoPlaceholder = $("#photoPlaceholder");
+    let uploadedPhotoDataUrl = "";
+
+    photoInput.addEventListener("change", e => {
+        const file = e.target.files[0];
+        if(!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            uploadedPhotoDataUrl = ev.target.result;
+            photoPreview.src = uploadedPhotoDataUrl;
+            photoPreview.classList.remove("hidden");
+            photoPlaceholder.classList.add("hidden");
+        };
+        reader.readAsDataURL(file);
+    });
+
+    $("#clearForm").addEventListener("click", () => {
+        addForm.reset();
+        uploadedPhotoDataUrl = "";
+        photoPreview.src = "";
+        photoPreview.classList.add("hidden");
+        photoPlaceholder.classList.remove("hidden");
+    });
+
+    addForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        
+        if (!isAdmin) { showMessage("You must be logged in as Admin to add employees."); return; }
+
+        const name = $("#empName").value.trim();
+        const pos = $("#empPosition").value.trim();
+        const id = $("#empId").value.trim();
+        
+        if(!name || !pos || !id){ showMessage("Please fill all required fields."); return; }
+        
+        if(employees.some(x => x.id === id)){
+            const confirmed = await askConfirmation(`Employee ID ${id} already exists. Do you want to overwrite it?`);
+            if(!confirmed) return;
+        }
+        
+        const emp = { id, name, position: pos, photo: uploadedPhotoDataUrl || "", created: Date.now() };
+        
+        try {
+            await setDoc(getEmployeeDocRef(id), emp);
+            showMessage(`Employee ${name} added/updated successfully.`);
+            
+            // Clear form after successful add
+            addForm.reset();
+            uploadedPhotoDataUrl = "";
+            photoPreview.classList.add("hidden");
+            photoPlaceholder.classList.remove("hidden");
+            document.querySelector('[data-page="list"]').click();
+            
+        } catch (error) {
+            console.error("Error saving employee to Firestore:", error);
+            showMessage("Failed to add employee. Check console for details.");
+        }
+    });
+
+    /* --- RENDER EMPLOYEE LIST --- */
+    function renderList() {
+        const grid = $("#listGrid");
+        grid.innerHTML = "";
+        const q = $("#searchGlobal").value.trim().toLowerCase();
+        
+        const listToShow = employees
+            .filter(emp => {
+                if(!q) return true;
+                return emp.name.toLowerCase().includes(q) || emp.id.toLowerCase().includes(q);
+            })
+            .sort((a,b) => b.created - a.created);
+
+        if(listToShow.length === 0){
+            grid.innerHTML = `<div style="padding:20px;color:#999">No technicians found. Add one from Add Employee.</div>`;
+            return;
+        }
+
+        listToShow.forEach(emp => {
+            const item = document.createElement("div");
+            item.className = "emp-card";
+            // Check if user is admin to decide which buttons to display
+            const adminActionsHtml = isAdmin ? `
+                <button class="icon-btn btn-view" data-id="${emp.id}">View</button>
+                <button class="icon-btn btn-edit" data-id="${emp.id}">Edit</button>
+                <button class="icon-btn btn-delete" data-id="${emp.id}">Delete</button>
+            ` : '';
+
+            item.innerHTML = `
+                <img class="emp-photo" src="${emp.photo || 'https://placehold.co/68x68/eeeeee/666666?text=NO+IMG'}" alt="photo">
+                <div class="emp-info">
+                    <p class="emp-name">${emp.name} <span class="badge" style="background:#4CAF50;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;margin-left:6px;">Verified</span></p>
+                    <p class="emp-pos">${emp.position}</p>
+                    <p style="font-size:12px;color:#999;margin-top:6px">ID: ${emp.id}</p>
+                </div>
+                <div class="emp-actions">
+                    <button class="icon-btn btn-generate" data-id="${emp.id}">QR</button>
+                    <button class="icon-btn btn-download" data-id="${emp.id}">DL</button>
+                    ${adminActionsHtml}
+                </div>
+            `;
+            grid.appendChild(item);
+        });
+
+        // Attach event listeners only to the visible buttons
+        $$(".btn-generate", grid).forEach(btn => btn.addEventListener("click", generateQRForButton));
+        $$(".btn-download", grid).forEach(btn => btn.addEventListener("click", downloadQRForButton));
+        
+        if (isAdmin) {
+            $$(".btn-view", grid).forEach(btn => btn.addEventListener("click", viewEmployee));
+            $$(".btn-edit", grid).forEach(btn => btn.addEventListener("click", editEmployee));
+            $$(".btn-delete", grid).forEach(btn => btn.addEventListener("click", deleteEmployeeHandler));
+        }
+    }
+    
+    $("#searchGlobal").addEventListener("input", renderList);
+
+    /* --- DELETE EMPLOYEE HANDLER --- */
+    async function deleteEmployeeHandler(e) {
+        if (!isAdmin) { showMessage("Only Admin can delete employees."); return; }
+
+        const id = e.currentTarget.dataset.id;
+        const confirmed = await askConfirmation("Are you sure you want to permanently delete this employee?");
+        if (!confirmed) return;
+
+        try {
+            await deleteDoc(getEmployeeDocRef(id));
+            showMessage("Employee successfully deleted.");
+        } catch (error) {
+            console.error("Error deleting employee:", error);
+            showMessage("Failed to delete employee. Check console. (Note: Only the original admin user can delete data.)");
+        }
+    }
+
+
+    /* --- EDIT EMPLOYEE MODAL --- */
+    function editEmployee(e) {
+        if (!isAdmin) { showMessage("Only Admin can edit employees."); return; }
+
+        const id = e.currentTarget.dataset.id;
+        const emp = employees.find(x => x.id === id);
+        if(!emp) return;
+
+        const modal = document.createElement("div");
+        modal.className = "modal";
+        let updatedPhoto = emp.photo;
+
+        modal.innerHTML = `
+            <div class="modal-card" style="max-width:360px">
+                <h4>Edit Employee: ${emp.id}</h4>
+                <div style="text-align:center;margin-bottom:12px">
+                    <img id="editPhotoPreview" src="${emp.photo || 'https://placehold.co/120x120/eeeeee/666666?text=NO+IMG'}" style="width:120px;height:120px;border-radius:12px;object-fit:cover" alt="Employee Photo">
+                    <input type="file" id="editPhotoInput" style="margin-top:8px">
+                </div>
+                <div style="margin-bottom:8px">
+                    <label>Name:</label>
+                    <input type="text" id="editName" value="${emp.name}" style="width:100%">
+                </div>
+                <div style="margin-bottom:8px">
+                    <label>Position:</label>
+                    <input type="text" id="editPosition" value="${emp.position}" style="width:100%">
+                </div>
+                <div style="text-align:center;margin-top:8px">
+                    <button id="modalGenQR" class="btn primary">Generate QR</button>
+                    <button id="modalDlQR" class="btn">Download QR</button>
+                </div>
+                <div style="text-align:right;margin-top:12px">
+                    <button id="saveEdit" class="btn primary">Save</button>
+                    <button id="closeEdit" class="btn">Cancel</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        // Photo file reader
+        $("#editPhotoInput", modal).addEventListener("change", ev => {
+            const file = ev.target.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                updatedPhoto = e.target.result;
+                $("#editPhotoPreview", modal).src = updatedPhoto;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Generate / Download QR from modal
+        $("#modalGenQR", modal).addEventListener("click", () => generateQR(emp.id));
+        $("#modalDlQR", modal).addEventListener("click", () => downloadQR(emp.id));
+
+        $("#saveEdit", modal).addEventListener("click", async () => {
+            if (!isAdmin) { showMessage("Only Admin can edit employees."); return; }
+
+            const newName = $("#editName", modal).value.trim();
+            const newPos = $("#editPosition", modal).value.trim();
+            if(!newName || !newPos){ showMessage("Name and Position required"); return; }
+            
+            // Update the object and save to Firestore
+            emp.name = newName;
+            emp.position = newPos;
+            emp.photo = updatedPhoto;
+
+            try {
+                await setDoc(getEmployeeDocRef(id), emp);
+                showMessage("Employee details saved.");
+                modal.remove();
+            } catch (error) {
+                console.error("Error updating employee:", error);
+                showMessage("Failed to save changes. Check console. (Note: Only the original admin user can edit data.)");
+            }
+        });
+
+        $("#closeEdit", modal).addEventListener("click", () => modal.remove());
+    }
+
+    /* --- QR GENERATION / DOWNLOAD --- */
+    function qrUrlForId(id, size = 220){
+        const data = encodeURIComponent(`EMP:${id} | Olympian Verify`);
+        return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${data}&bgcolor=ffffff`;
+    }
+
+    async function generateQRForButton(e){ generateQR(e.currentTarget.dataset.id); }
+    function generateQR(id){
+        const url = qrUrlForId(id, 320);
+        const modal = document.createElement("div");
+        modal.className = "modal";
+        modal.innerHTML = `
+            <div class="modal-card" style="max-width:360px;text-align:center">
+                <h4>ID: ${id} — QR Badge</h4>
+                <img src="${url}" style="width:220px;height:220px;object-fit:contain;border-radius:8px;background:#fff;padding:6px" alt="QR Code">
+                <div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
+                    <button id="dlQR" class="btn primary">Download QR</button>
+                    <button id="closeQR" class="btn">Close</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        $("#closeQR", modal).addEventListener("click", () => modal.remove());
+        $("#dlQR", modal).addEventListener("click", async () => { await downloadQR(id); });
+    }
+
+    async function downloadQRForButton(e){ await downloadQR(e.currentTarget.dataset.id); }
+    async function downloadQR(id){
+        try{
+            const url = qrUrlForId(id, 800);
+            const resp = await fetch(url);
+            if(!resp.ok) throw new Error("QR fetch failed");
+            const blob = await resp.blob();
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `EMP-${id}-QR.png`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }catch(err){ showMessage("Failed to download QR. Please try again."); }
+    }
+
+    /* --- VIEW EMPLOYEE --- */
+    function viewEmployee(e){
+        if (!isAdmin) { showMessage("Only Admin can view full details."); return; }
+        
+        const id = e.currentTarget.dataset.id;
+        const emp = employees.find(x => x.id === id);
+        if(!emp) return;
+        const html = `
+            <div style="display:flex;gap:12px;align-items:center">
+                <img src="${emp.photo || 'https://placehold.co/96x96/eeeeee/666666?text=NO+IMG'}" style="width:96px;height:96px;border-radius:12px;object-fit:cover" alt="Employee Photo">
+                <div>
+                    <div style="font-weight:800;font-size:18px">${emp.name}</div>
+                    <div style="color:#666;margin-top:6px">${emp.position}</div>
+                    <div style="color:#999;margin-top:8px">ID: ${emp.id}</div>
+                    <div style="margin-top:10px;">
+                        <button id="modalGen" class="btn primary">Generate QR</button>
+                        <button id="modalDl" class="btn">Download</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        const modal = document.createElement("div");
+        modal.className = "modal";
+        modal.innerHTML = `<div class="modal-card">${html}<div style="margin-top:10px;text-align:right"><button id="closeX" class="btn">Close</button></div></div>`;
+        document.body.appendChild(modal);
+        $("#closeX", modal).addEventListener("click", () => modal.remove());
+        $("#modalGen", modal).addEventListener("click", () => generateQR(emp.id));
+        $("#modalDl", modal).addEventListener("click", () => downloadQR(emp.id));
+    }
+
+    /* --- QUICK VERIFY & VERIFY PAGE --- */
+    $("#quickVerifyBtn").addEventListener("click", () => {
+        const q = $("#quickVerifyInput").value.trim().toLowerCase();
+        doVerify(q);
+    });
+    $("#verifyBtn").addEventListener("click", () => {
+        const q = $("#verifyInput").value.trim().toLowerCase();
+        doVerify(q);
+    });
+    function doVerify(q){
+        if(!q){ showMessage("Enter name or ID to verify."); return; }
+        const found = employees.find(e => e.id.toLowerCase() === q || e.name.toLowerCase().includes(q));
+        const result = $("#verifyResult");
+        
+        if(!found){
+            result.classList.remove("hidden");
+            result.innerHTML = `<div style="color:#ff4d4d;font-weight:700">No technician found for "${q}"</div>`;
+        } else {
+            result.classList.remove("hidden");
+            result.innerHTML = `
+                <div style="display:flex;gap:12px;align-items:center">
+                    <img src="${found.photo || 'https://placehold.co/88x88/eeeeee/666666?text=NO+IMG'}" style="width:88px;height:88px;border-radius:10px;object-fit:cover" alt="Employee Photo">
+                    <div>
+                        <div style="font-weight:800">${found.name}</div>
+                        <div style="color:#666">${found.position}</div>
+                        <div style="color:#999;margin-top:6px">ID: ${found.id}</div>
+                        <div style="margin-top:8px">
+                            <button id="verifyGen" class="btn primary">Generate QR</button>
+                            <button id="verifyDL" class="btn">Download</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            $("#verifyGen").addEventListener("click", ()=> generateQR(found.id));
+            $("#verifyDL").addEventListener("click", ()=> downloadQR(found.id));
+        }
+    }
+
+    /* --- STATS --- */
+    function updateStats(){
+        statCount.textContent = employees.length;
+        statWithPhoto.textContent = employees.filter(e=>e.photo && e.photo.length > 10).length;
+    }
+
+    // --- STARTUP ---
+    updateNavUI(); // Initialize button states (dimmed)
+    showPage("dashboard"); // Set initial page
+    initializeFirebase(); // Start the Firebase magic
+
+</script>
